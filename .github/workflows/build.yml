@@ -1,4 +1,3 @@
-
 # Terraform Provider CI workflow.
 # Runs compilation, go vet, gofmt check on pull requests.
 name: terraform-provider-ovh-build
@@ -16,6 +15,11 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.27'
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
       - name: Check formatting
         run: make fmtcheck
       - name: Run go vet
